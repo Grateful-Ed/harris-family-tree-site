@@ -726,7 +726,7 @@ document.getElementById('famx').onclick=()=>{fam.hidden=true};
 document.querySelectorAll('[data-fam]').forEach(b=>b.onclick=()=>openFam(b.dataset.fam));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')fam.hidden=true});
 document.getElementById('extBtn').onclick=e=>{EXT=!EXT;e.currentTarget.setAttribute('aria-pressed',EXT);render();applyScale();requestAnimationFrame(()=>focusOn('you'))};
-document.getElementById('sideSel').onchange=e=>{SIDE=e.target.value;try{history.replaceState(null,'',SIDE==='mom'?'#dixon':SIDE==='dad'?'#harris':location.pathname+location.search)}catch(_){};render();applyScale();requestAnimationFrame(()=>focusOn('you'))};
+document.getElementById('sideSel').onchange=e=>{SIDE=e.target.value;try{history.replaceState(null,'',SIDE==='mom'?'#dixon':SIDE==='dad'?'#harris':location.pathname+location.search)}catch(_){};render();requestAnimationFrame(()=>document.getElementById('zfit').click())};
 document.getElementById('depthSel').onchange=e=>{DEPTH=+e.target.value;render();applyScale();requestAnimationFrame(()=>focusOn('you'))};
 function fromHash(){const h=location.hash.replace('#','');SIDE=h==='dixon'?'mom':h==='harris'?'dad':'';const sel=document.getElementById('sideSel');if(sel)sel.value=SIDE}
 fromHash();window.addEventListener('hashchange',()=>{fromHash();render();applyScale();requestAnimationFrame(()=>focusOn('you'))});
